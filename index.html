@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#252525">
+<title>谜底黑胶 · 质感还原</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-theme="black" data-style="splash">
+  <div id="bgSolid"></div>
+  <div id="bgBlur"></div>
+  <div id="bgGlow"></div>
+  <div id="bgGrain"></div>
+
+  <div id="stage">
+    <div id="scene">
+      <canvas id="disc" width="1024" height="1024"></canvas>
+      <img id="baseImg" alt="">
+      <img id="armImg" alt="">
+      <div id="armHit" title="拖动唱针"></div>
+    </div>
+
+    <div id="dragTip">0:00 / 0:00</div>
+
+    <div id="topActions">
+      <button class="rbtn" id="btnStyle" title="唱片样式" aria-label="唱片样式">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+      </button>
+      <button class="rbtn" id="btnTheme" title="播放器主题" aria-label="播放器主题">
+        <svg viewBox="0 0 24 24"><path d="M12 3.2 19 7.2v8l-7 4-7-4v-8l7-4Z"/><circle cx="12" cy="11.6" r="2.8"/></svg>
+      </button>
+    </div>
+
+    <div id="trackInfo">
+      <h2 id="trTitle">—</h2>
+      <p id="trArtist">—</p>
+    </div>
+
+    <div id="controls">
+      <button class="ctl" id="btnPlay" aria-label="播放/暂停">
+        <span class="cap"></span>
+        <small id="playLabel">PLAY</small>
+      </button>
+      <button class="ctl" id="btnPrev" aria-label="上一首">
+        <span class="cap"></span>
+        <small class="ic"><svg viewBox="0 0 24 24"><path d="M7 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 6.2v11.6L8.6 12 18 6.2Z" fill="currentColor"/></svg></small>
+      </button>
+      <button class="ctl" id="btnNext" aria-label="下一首">
+        <span class="cap"></span>
+        <small class="ic"><svg viewBox="0 0 24 24"><path d="M17 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6 6.2v11.6L15.4 12 6 6.2Z" fill="currentColor"/></svg></small>
+      </button>
+    </div>
+
+    <div id="sheetBackdrop"></div>
+
+    <div class="sheet" id="styleSheet">
+      <div class="grabber"></div>
+      <div class="sheet-head"><h3>唱片样式</h3><p>预渲染贴图，按专辑配色着色</p></div>
+      <div class="cards" id="styleList"></div>
+    </div>
+
+    <div class="sheet" id="themeSheet">
+      <div class="grabber"></div>
+      <div class="sheet-head"><h3>播放器主题</h3><p>背景、字色、唱臂与底座随主题一起切换</p></div>
+      <div class="cards themes" id="themeList"></div>
+    </div>
+
+    <div class="sheet sleeve" id="sleeveSheet">
+      <div class="grabber"></div>
+      <button class="sheet-close" id="sleeveClose" aria-label="关闭">×</button>
+      <div class="sleeve-top">
+        <img id="sleeveCover" alt="">
+        <div class="sleeve-meta">
+          <div class="sv-kicker">ALBUM · 打开封套</div>
+          <h3 id="sleeveTitle">—</h3>
+          <p id="sleeveArtist">—</p>
+        </div>
+      </div>
+      <div class="sleeve-tracks" id="sleeveTracks"></div>
+      <div class="sleeve-note">
+        <span class="sn-kicker">LINER NOTES</span>
+        <p>把唱针放到唱片上，让一张唱片从头转到尾。</p>
+        <span class="sn-meta">33⅓ RPM · STEREO · MD VINYL</span>
+      </div>
+      <div class="sleeve-artist" id="sleeveArtistRow">
+        <div class="artist-ava" id="artistAva">L</div>
+        <div class="sleeve-artist-txt"><b id="artistName">—</b><span>看看这位艺人的其他专辑</span></div>
+        <svg viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="covers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
